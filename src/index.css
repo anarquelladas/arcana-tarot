@@ -40,18 +40,15 @@ img { max-width: 100%; display: block; }
     linear-gradient(var(--bg-2), var(--bg));
 }
 
-/* marco: cartucho de rocalla COMPLETO (Cuvillies, 1738, lamina 20). La pieza es un cuarto del cartucho; los cuatro cuartos, espejados,
-   se juntan en los ejes y forman el marco entero ajustado a la ventana (fijo mientras se hace scroll). Sin degradados ni cortes. */
+/* marco: cartucho de rocalla COMPLETO (Cuvillies, 1738, lamina 20), en su proporcion original (sin estirar): cuatro cuartos espejados
+   y unidos en public/ornaments/frame.png, fijo en el centro de la ventana y a la altura de la pantalla. */
 #root { position: relative; min-height: 100vh; }
 .frame { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .frame::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(233, 223, 200, .12); }
-.o { position: absolute; width: calc(50% + 1px); height: calc(50% + 1px); background: url('/ornaments/corner.png') center / 100% 100% no-repeat; opacity: .42; }
-.corner.tl { top: 0; left: 0; }
-.corner.tr { top: 0; right: 0; transform: scaleX(-1); }
-.corner.bl { bottom: 0; left: 0; transform: scaleY(-1); }
-.corner.br { bottom: 0; right: 0; transform: scale(-1, -1); }
+.frame::after { content: ''; position: absolute; inset: 0; background: url('/ornaments/frame.png') center / contain no-repeat; opacity: .5; }
+.o { display: none; }
 header.top, main, .foot { position: relative; z-index: 1; }
-@media (max-width: 720px) { .o { opacity: .3; } .frame::before { inset: 8px; } }
+@media (max-width: 720px) { .frame::before { inset: 8px; } .frame::after { opacity: .32; background-size: 100% auto; } }
 
 /* header */
 .top { text-align: center; padding: 2.6rem 1rem 1rem; }
