@@ -33,6 +33,6 @@ Deploy: Cloudflare Pages, build command `npm run build`, output directory `dist`
 
 ## Credits
 
-Card images: Rider-Waite-Smith deck, illustrated by Pamela Colman Smith (1909), **public domain**, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck).
+Card images: Rider-Waite-Smith deck, illustrated by Pamela Colman Smith (1909), **public domain**, converted to high-contrast two-ink engravings with `scripts/engrave-cards.mjs`. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck).
 Card meanings are original text written for this project.
 Fonts: Ballet, Cormorant Garamond and Cormorant SC (SIL Open Font License) via Google Fonts.

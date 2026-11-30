@@ -145,4 +145,4 @@ export const cards: Card[] = [
   },
 ];
 
-export const cardImage = (c: Card) => `${import.meta.env.BASE_URL}cards/${String(c.id).padStart(2, '0')}.webp`;
+export const cardImage = (c: Card) => `${import.meta.env.BASE_URL}cards/${String(c.id).padStart(2, '0')}.png`;
