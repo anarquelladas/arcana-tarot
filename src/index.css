@@ -40,28 +40,27 @@ img { max-width: 100%; display: block; }
     linear-gradient(var(--bg-2), var(--bg));
 }
 
-/* marco: filete fino y ornamentos de rocalla (Cuvillies, 1738) que recorren los cuatro bordes de la pagina.
-   Las piezas ya vienen difuminadas en sus bordes de corte; las copias se espejan por CSS. */
+/* marco: filete fino y ornamentos de rocalla (Cuvillies, 1738) FIJOS a la ventana: enmarcan toda la pantalla mientras se hace scroll.
+   Las esquinas son tan grandes que se solapan en los laterales; abajo, un penacho simetrico (dos copias espejadas) une las esquinas inferiores. */
 #root { position: relative; min-height: 100vh; }
-.frame { position: absolute; inset: 12px; z-index: 0; pointer-events: none; border: 1px solid rgba(233, 223, 200, .12); --pw: clamp(130px, 17vw, 250px); }
-.o { position: absolute; background-repeat: no-repeat; background-size: contain; opacity: .92; }
-.corner { width: clamp(150px, 26vw, 380px); aspect-ratio: 714 / 900; background-image: url('/ornaments/corner.png'); background-position: top left; mask-image: linear-gradient(to right, #000 80%, transparent), linear-gradient(to bottom, #000 80%, transparent); mask-composite: intersect; -webkit-mask-image: linear-gradient(to right, #000 80%, transparent), linear-gradient(to bottom, #000 80%, transparent); -webkit-mask-composite: source-in; }
-.corner.tl { top: -6px; left: -6px; }
-.corner.tr { top: -6px; right: -6px; transform: scaleX(-1); }
-.corner.bl { bottom: -6px; left: -6px; transform: scaleY(-1); }
-.corner.br { bottom: -6px; right: -6px; transform: scale(-1, -1); }
-/* penacho central inferior: dos copias espejadas que se unen en el eje (arriba no se pone: ahi esta el titulo) */
+.frame { position: fixed; inset: 0; z-index: 0; pointer-events: none; --pw: clamp(130px, 17vw, 250px); --sw: clamp(120px, 15vw, 230px); }
+.frame::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(233, 223, 200, .14); }
+.o { position: absolute; background-repeat: no-repeat; background-size: contain; opacity: .55; }
+.corner { width: min(clamp(150px, 24vw, 350px), 46vh); aspect-ratio: 714 / 900; background-image: url('/ornaments/corner.png'); background-position: top left; mask-image: linear-gradient(to right, #000 62%, transparent 99%), linear-gradient(to bottom, #000 70%, transparent 99%); mask-composite: intersect; -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 99%), linear-gradient(to bottom, #000 70%, transparent 99%); -webkit-mask-composite: source-in; }
+.corner.tl { top: 0; left: 0; }
+.corner.tr { top: 0; right: 0; transform: scaleX(-1); }
+.corner.bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.corner.br { bottom: 0; right: 0; transform: scale(-1, -1); }
 .plume { width: var(--pw); aspect-ratio: 900 / 710; background-image: url('/ornaments/plume.png'); background-position: bottom right; }
-.plume.bc-l { bottom: -6px; left: calc(50% - var(--pw)); }
-.plume.bc-r { bottom: -6px; left: 50%; transform: scaleX(-1); }
-/* piezas de los laterales */
-.side { width: clamp(120px, 15vw, 230px); aspect-ratio: 728 / 900; background-image: url('/ornaments/side.png'); background-position: top left; mask-image: linear-gradient(to right, #000 80%, transparent), linear-gradient(to bottom, #000 80%, transparent); mask-composite: intersect; -webkit-mask-image: linear-gradient(to right, #000 80%, transparent), linear-gradient(to bottom, #000 80%, transparent); -webkit-mask-composite: source-in; }
-.side.sl-1 { left: -6px; top: 26%; }
-.side.sr-1 { right: -6px; top: 26%; transform: scaleX(-1); }
-.side.sl-2 { left: -6px; top: 60%; transform: scaleY(-1); }
-.side.sr-2 { right: -6px; top: 60%; transform: scale(-1, -1); }
+.plume.bc-l { bottom: 0; left: calc(50% - var(--pw)); }
+.plume.bc-r { bottom: 0; left: 50%; transform: scaleX(-1); }
+/* laterales: una pieza a media altura de cada lado (rellena el hueco entre esquinas en pantallas altas) */
+.side { width: var(--sw); aspect-ratio: 728 / 900; background-image: url('/ornaments/side.png'); background-position: top left; mask-image: linear-gradient(to right, #000 62%, transparent 99%), linear-gradient(to bottom, #000 70%, transparent 99%); mask-composite: intersect; -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 99%), linear-gradient(to bottom, #000 70%, transparent 99%); -webkit-mask-composite: source-in; top: 50%; margin-top: calc(var(--sw) * -.618); }
+.side.sl-1 { left: 0; }
+.side.sr-1 { right: 0; transform: scaleX(-1); }
+.side.sl-2, .side.sr-2 { display: none; }
 header.top, main, .foot { position: relative; z-index: 1; }
-@media (max-width: 720px) { .corner { width: 34vw; opacity: .8; } .plume { --pw: 26vw; opacity: .7; } .foot { padding-bottom: calc(26vw * .95 + 2rem); } .side { display: none; } .frame { inset: 8px; } }
+@media (max-width: 720px) { .corner { width: 27vw; opacity: .5; } .plume { --pw: 24vw; opacity: .45; } .side { display: none; } .frame::before { inset: 8px; } .foot { padding-bottom: calc(26vw * .95 + 2rem); } }
 
 /* header */
 .top { text-align: center; padding: 2.6rem 1rem 1rem; }
@@ -144,3 +143,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
   .reading { padding: 1.2rem; }
   .hint { display: none; }
 }
+
+/* los textos sobre el marco llevan un halo oscuro para leerse sobre el ornamento */
+.lead, .tile-name, .sub, .foot, .pos, .nm { text-shadow: 0 0 8px #0e0d0b, 0 0 3px #0e0d0b; }
