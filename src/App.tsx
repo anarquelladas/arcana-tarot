@@ -1,26 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { cards, cardImage, type Card } from './data/cards';
+import Journey from './Journey';
 
-type View = 'study' | 'draw';
+type View = 'study' | 'journey' | 'draw';
 
 export default function App() {
   const [view, setView] = useState<View>('study');
   return (
     <>
       <div className="sky" aria-hidden="true" />
-      {/* marco de la pagina: filete fino y cuatro esquinas ornamentales (una sola pieza espejada por CSS) */}
+      {/* marco de la pagina: los lados de un cartucho de rocalla recorren los bordes (una pieza, espejada por CSS) */}
       <div className="frame" aria-hidden="true">
-        <span className="o corner tl" /><span className="o corner tr" /><span className="o corner bl" /><span className="o corner br" />
-              </div>
+        <span className="o corner tl" /><span className="o corner tr" />
+      </div>
       <header className="top">
         <h1>Arcana</h1>
         <p className="sub caps">a tarot study companion</p>
         <nav className="tabs" aria-label="Sections">
           <button className={view === 'study' ? 'on' : ''} onClick={() => setView('study')} aria-pressed={view === 'study'}>Study the cards</button>
+          <button className={view === 'journey' ? 'on' : ''} onClick={() => setView('journey')} aria-pressed={view === 'journey'}>The Fool&rsquo;s journey</button>
           <button className={view === 'draw' ? 'on' : ''} onClick={() => setView('draw')} aria-pressed={view === 'draw'}>Draw a spread</button>
         </nav>
       </header>
-      <main>{view === 'study' ? <Study /> : <Draw />}</main>
+      <main>{view === 'study' ? <Study /> : view === 'journey' ? <Journey /> : <Draw />}</main>
       <footer className="foot">
         Card images: Tarot de Marseille by Nicolas Conver (1760), via Tarot World Project, Wikimedia Commons (CC BY-SA 4.0); adapted as ink engravings, shared under the same licence. Ornaments: Jean-François de Cuvilliés, engravings (1738, public domain; Google Art Project, Cooper Hewitt). Meanings written for this project.
         <br />

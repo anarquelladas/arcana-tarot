@@ -45,14 +45,15 @@ img { max-width: 100%; display: block; }
 #root { position: relative; min-height: 100vh; }
 .frame { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .frame::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(233, 223, 200, .12); }
-/* dos cartuchos enteros, uno a cada lado (el de la derecha, espejado), cada uno en su proporcion original */
+/* marco: los lados izquierdo y derecho de UN cartucho de rocalla (Cuvillies, 1738) recorren los bordes de la pagina, en su proporcion
+   original (sin estirar) y a la altura de la ventana. La pieza derecha es la izquierda espejada. */
 .frame::after { display: none; }
 .o { display: none; }
-.o.corner.tl, .o.corner.tr { display: block; position: absolute; top: 50%; height: 88vh; aspect-ratio: 1426 / 1798; margin-top: -44vh; background: url('/ornaments/frame.png') center / contain no-repeat; opacity: .38; }
+.o.corner.tl, .o.corner.tr { display: block; position: absolute; top: 0; height: 100vh; aspect-ratio: 571 / 1798; background: url('/ornaments/side-left.png') left center / auto 100% no-repeat; opacity: .55; }
 .o.corner.tl { left: 0; }
 .o.corner.tr { right: 0; transform: scaleX(-1); }
 header.top, main, .foot { position: relative; z-index: 1; }
-@media (max-width: 720px) { .frame::before { inset: 8px; } .o.corner.tr { display: none; } .o.corner.tl { left: 50%; height: auto; width: 100%; margin: 0; top: 50%; translate: -50% -50%; opacity: .3; } }
+@media (max-width: 720px) { .frame::before { inset: 8px; } .o.corner.tl, .o.corner.tr { display: none; } }
 
 /* header */
 .top { text-align: center; padding: 2.6rem 1rem 1rem; }
@@ -138,3 +139,30 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
 
 /* los textos sobre el marco llevan un halo oscuro para leerse sobre el ornamento */
 .lead, .tile-name, .sub, .foot, .pos, .nm { text-shadow: 0 0 10px #0e0d0b, 0 0 4px #0e0d0b, 0 0 2px #0e0d0b; }
+
+/* ───────── The Fool's Journey ───────── */
+.path { position: relative; height: 150px; overflow: hidden; margin: 0 auto 1.6rem; max-width: 900px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.path-track { position: absolute; left: 0; top: 0; height: 100%; transition: transform var(--ms, 1.2s) cubic-bezier(.45, .05, .35, 1); }
+.path-line, .path-done { position: absolute; top: 96px; left: 36px; height: 2px; background: var(--line); }
+.path-line { width: calc(100% - 72px); }
+.path-done { background: var(--ink); transition: width var(--ms, 1.2s) cubic-bezier(.45, .05, .35, 1); }
+.stop { position: absolute; top: 80px; width: 72px; height: 60px; background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
+.stop .dot { width: 12px; height: 12px; margin-top: 11px; border-radius: 50%; border: 1px solid var(--ink-dim); background: var(--bg); transition: background .4s, transform .4s; }
+.stop.passed .dot { background: var(--ink); border-color: var(--ink); }
+.stop.here .dot { transform: scale(1.5); box-shadow: 0 0 0 4px rgba(110, 20, 32, .55); }
+.stop .num { margin-top: 12px; font-size: .78rem; color: var(--ink-dim); }
+.stop.here .num { color: var(--ink); }
+.stop:disabled { cursor: default; }
+.walker { position: absolute; top: 0; width: 0; height: 100%; transition: left var(--ms, 1.2s) cubic-bezier(.45, .05, .35, 1); }
+.walker-fig { position: absolute; left: -33px; top: 6px; width: 66px; height: 78px; border-radius: 50% 50% 46% 46%; border: 2px solid var(--ink); background-color: #e9dfc8; background-size: 235% auto; background-position: 50% 16%; box-shadow: 0 6px 14px rgba(0, 0, 0, .6), 0 0 0 3px rgba(14, 13, 11, .8); transform-origin: 50% 100%; }
+.walker-fig.walking { animation: stride .36s ease-in-out infinite alternate; }
+.walker-fig.morph { animation: morph .9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes stride { from { transform: translateY(0) rotate(-5deg); } to { transform: translateY(-9px) rotate(5deg); } }
+@keyframes morph { 0% { transform: scale(.25) rotate(-200deg); filter: blur(7px) brightness(2.6); opacity: .1; } 55% { transform: scale(1.22) rotate(8deg); filter: blur(0) brightness(1.5); opacity: 1; } 100% { transform: scale(1) rotate(0); filter: none; } }
+.chapter { display: grid; grid-template-columns: minmax(170px, 270px) 1fr; gap: 2.2rem; max-width: 860px; margin: 0 auto; align-items: start; }
+.chapter-card img { width: 100%; aspect-ratio: 560 / 1131; border-radius: 6px; border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(0, 0, 0, .6); animation: rise .6s var(--ease) both; }
+.chapter-card, .chapter-text { transition: opacity .5s, transform .5s var(--ease); }
+.chapter-card.away, .chapter-text.away { opacity: .12; transform: translateY(8px); }
+.chapter-text h2 { font-family: var(--display); font-size: clamp(2.6rem, 6vw, 3.6rem); line-height: 1.3; margin: .1rem 0 .8rem; }
+.becomes { margin: 0 0 1.4rem; padding-left: 1rem; border-left: 2px solid var(--blood); color: var(--ink); }
+@media (max-width: 720px) { .chapter { grid-template-columns: 1fr; gap: 1.2rem; } .chapter-card { max-width: 180px; margin: 0 auto; } .path { height: 140px; } }
