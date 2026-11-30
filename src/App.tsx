@@ -10,7 +10,9 @@ export default function App() {
       <div className="sky" aria-hidden="true" />
       {/* marco de la pagina: filete fino y cuatro esquinas ornamentales (una sola pieza espejada por CSS) */}
       <div className="frame" aria-hidden="true">
-        <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
+        <span className="o corner tl" /><span className="o corner tr" /><span className="o corner bl" /><span className="o corner br" />
+        <span className="o plume bc-l" /><span className="o plume bc-r" />
+        <span className="o side sl-1" /><span className="o side sr-1" /><span className="o side sl-2" /><span className="o side sr-2" />
       </div>
       <header className="top">
         <h1>Arcana</h1>
@@ -22,7 +24,7 @@ export default function App() {
       </header>
       <main>{view === 'study' ? <Study /> : <Draw />}</main>
       <footer className="foot">
-        Card images: Tarot de Marseille by Nicolas Conver (1760), via Tarot World Project, Wikimedia Commons (CC BY-SA 4.0); adapted as ink engravings, shared under the same licence. Corner ornament: Jean-François de Cuvilliés, Livre d'ornements (1738), Google Art Project (public domain). Meanings written for this project.
+        Card images: Tarot de Marseille by Nicolas Conver (1760), via Tarot World Project, Wikimedia Commons (CC BY-SA 4.0); adapted as ink engravings, shared under the same licence. Ornaments: Jean-François de Cuvilliés, engravings (1738, public domain; Google Art Project, Cooper Hewitt). Meanings written for this project.
         <br />
         Part of the <a href="https://arcanasacra.net">Arcana Sacra</a> portfolio.
       </footer>
