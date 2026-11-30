@@ -22,7 +22,7 @@ export default function App() {
       </header>
       <main>{view === 'study' ? <Study /> : <Draw />}</main>
       <footer className="foot">
-        Card images: Rider-Waite-Smith deck (Pamela Colman Smith, 1909), public domain, adapted as engravings; via Wikimedia Commons. Corner lace: Cooper Hewitt, Smithsonian Design Museum (public domain). Meanings written for this project.
+        Card images: Tarot de Marseille by Nicolas Conver (1760), via Tarot World Project, Wikimedia Commons (CC BY-SA 4.0); adapted as engravings, shared under the same licence. Corner lace: Cooper Hewitt, Smithsonian Design Museum (public domain). Meanings written for this project.
         <br />
         Part of the <a href="https://arcanasacra.net">Arcana Sacra</a> portfolio.
       </footer>

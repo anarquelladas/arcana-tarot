@@ -68,7 +68,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
 /* study grid */
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.6rem 1.2rem; }
 .tile { display: block; width: 100%; background: none; border: 0; padding: 0; text-align: center; }
-.tile img { width: 100%; aspect-ratio: 960 / 1610; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(0, 0, 0, .5); transition: transform .5s var(--ease), box-shadow .5s; }
+.tile img { width: 100%; aspect-ratio: 560 / 1131; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(0, 0, 0, .5); transition: transform .5s var(--ease), box-shadow .5s; }
 .tile:hover img, .tile:focus-visible img { transform: translateY(-8px) rotate(-1.5deg); box-shadow: 0 18px 34px rgba(0, 0, 0, .7), 0 0 26px rgba(233, 223, 200, .12); }
 .tile-name { display: block; margin-top: .7rem; font-size: .95rem; color: var(--ink-dim); transition: color .3s; }
 .tile:hover .tile-name, .tile:focus-visible .tile-name { color: var(--ink); }
@@ -103,7 +103,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
 .spread.n1 li { width: min(260px, 60vw); }
 .pos { margin: 0 0 .6rem; }
 .nm { margin: .7rem 0 0; }
-.flip { position: relative; display: block; width: 100%; aspect-ratio: 960 / 1610; background: none; border: 0; padding: 0; perspective: 1000px; }
+.flip { position: relative; display: block; width: 100%; aspect-ratio: 560 / 1131; background: none; border: 0; padding: 0; perspective: 1000px; }
 .face { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; backface-visibility: hidden; transition: transform .9s var(--ease); box-shadow: 0 12px 28px rgba(0, 0, 0, .55); }
 .face.back { display: grid; place-items: center; border: 1px solid var(--line); background:
   repeating-linear-gradient(45deg, rgba(233, 223, 200, .09) 0 1px, transparent 1px 9px),

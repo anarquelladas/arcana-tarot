@@ -10,7 +10,8 @@ export interface Card {
   question: string;
 }
 
-export const cards: Card[] = [
+/** Texts follow the common (Rider-Waite) naming; the images are the Marseille deck (Conver, 1760). */
+const base: Card[] = [
   {
     id: 0, numeral: '0', name: 'The Fool', ruler: 'Air · Uranus',
     upright: { keywords: ['beginnings', 'leap of faith', 'innocence'], meaning: 'A new road opens and you have no map. The Fool steps off the cliff with a light bag and a trusting heart: it is time to begin before you feel ready, and to let curiosity lead.' },
@@ -144,5 +145,15 @@ export const cards: Card[] = [
     question: 'What is almost finished, and what is keeping me from the last step?',
   },
 ];
+
+/** The Marseille deck numbers Justice VIII and Strength XI (the other way round from Rider-Waite): follow the numbers printed on the cards. */
+const MARSEILLE_NUMERAL: Record<number, string> = { 8: 'XI', 11: 'VIII' };
+export const cards: Card[] = base
+  .map((c) => (MARSEILLE_NUMERAL[c.id] ? { ...c, numeral: MARSEILLE_NUMERAL[c.id] } : c))
+  .sort((a, b) => numeralValue(a) - numeralValue(b));
+function numeralValue(c: Card): number {
+  const order: Record<string, number> = { '0': 0, I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15, XVI: 16, XVII: 17, XVIII: 18, XIX: 19, XX: 20, XXI: 21 };
+  return order[c.numeral];
+}
 
 export const cardImage = (c: Card) => `${import.meta.env.BASE_URL}cards/${String(c.id).padStart(2, '0')}.png`;
