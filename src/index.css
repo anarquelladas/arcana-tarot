@@ -45,10 +45,14 @@ img { max-width: 100%; display: block; }
 #root { position: relative; min-height: 100vh; }
 .frame { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .frame::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(233, 223, 200, .12); }
-.frame::after { content: ''; position: absolute; inset: 0; background: url('/ornaments/frame.png') center / contain no-repeat; opacity: .5; }
+/* dos cartuchos enteros, uno a cada lado (el de la derecha, espejado), cada uno en su proporcion original */
+.frame::after { display: none; }
 .o { display: none; }
+.o.corner.tl, .o.corner.tr { display: block; position: absolute; top: 50%; height: 88vh; aspect-ratio: 1426 / 1798; margin-top: -44vh; background: url('/ornaments/frame.png') center / contain no-repeat; opacity: .38; }
+.o.corner.tl { left: 0; }
+.o.corner.tr { right: 0; transform: scaleX(-1); }
 header.top, main, .foot { position: relative; z-index: 1; }
-@media (max-width: 720px) { .frame::before { inset: 8px; } .frame::after { opacity: .32; background-size: 100% auto; } }
+@media (max-width: 720px) { .frame::before { inset: 8px; } .o.corner.tr { display: none; } .o.corner.tl { left: 50%; height: auto; width: 100%; margin: 0; top: 50%; translate: -50% -50%; opacity: .3; } }
 
 /* header */
 .top { text-align: center; padding: 2.6rem 1rem 1rem; }
