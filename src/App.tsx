@@ -11,7 +11,7 @@ export default function App() {
       <div className="sky" aria-hidden="true" />
       {/* marco de la pagina: los lados de un cartucho de rocalla recorren los bordes (una pieza, espejada por CSS) */}
       <div className="frame" aria-hidden="true">
-        <span className="stem l" /><span className="stem r" /><span className="band t" /><span className="band b" />
+        <span className="o corner tl" /><span className="o corner tr" />
       </div>
       <header className="top">
         <h1>Arcana</h1>

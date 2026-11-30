@@ -45,20 +45,15 @@ img { max-width: 100%; display: block; }
 #root { position: relative; min-height: 100vh; }
 .frame { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .frame::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(233, 223, 200, .12); }
-/* marco: el cartucho de rocalla (Cuvillies, 1738) se CONTINUA espejado y encadenado hasta juntarse: una banda arriba y otra abajo
-   (6 mitades de cartucho en escritorio, 2 en movil) unidas por un tallo a cada lado. Proporcion original, sin estirar ni difuminar. */
-.frame { opacity: .5; }
+/* marco: los lados izquierdo y derecho de UN cartucho de rocalla (Cuvillies, 1738) recorren los bordes de la pagina, en su proporcion
+   original (sin estirar) y a la altura de la ventana. La pieza derecha es la izquierda espejada. */
+.frame .band, .frame .stem { display: none; }
 .frame::after { display: none; }
 .o { display: none; }
-.frame .band, .frame .stem { display: block; position: absolute; left: 0; width: 100%; }
-.frame .band { aspect-ratio: 4284 / 800; background: url('/ornaments/band.png') left top / calc(100% / 3) 100% repeat-x; }
-.frame .band.t { top: 0; }
-.frame .band.b { bottom: 0; transform: scaleY(-1); }
-.frame .stem { top: 0; bottom: 0; width: calc(100% / 6); background: url('/ornaments/stem.png') left top / 100% auto repeat-y; }
-.frame .stem.l { left: 0; }
-.frame .stem.r { left: auto; right: 0; transform: scaleX(-1); }
-@media (min-width: 1900px) { .frame .band { aspect-ratio: 7140 / 800; background-size: calc(100% / 5) 100%; } .frame .stem { width: calc(100% / 10); } }
-@media (max-width: 720px) { .frame { opacity: .32; } .frame::before { inset: 8px; } .frame .band { aspect-ratio: 1428 / 800; background-size: 100% 100%; } .frame .stem { width: 50%; } }
+.o.corner.tl, .o.corner.tr { display: block; position: absolute; top: 0; height: 100vh; aspect-ratio: 571 / 1798; background: url('/ornaments/side-left.png') left center / auto 100% no-repeat; opacity: .55; }
+.o.corner.tl { left: 0; }
+.o.corner.tr { right: 0; transform: scaleX(-1); }
+@media (max-width: 720px) { .frame::before { inset: 8px; } .o.corner.tl, .o.corner.tr { display: none; } }
 header.top, main, .foot { position: relative; z-index: 1; }
 @media (max-width: 720px) { .frame::before { inset: 8px; } .o.corner.tl, .o.corner.tr { display: none; } }
 
