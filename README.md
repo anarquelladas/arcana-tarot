@@ -7,7 +7,7 @@ Part of the [Arcana Sacra](https://arcanasacra.net) portfolio.
 ## Features
 
 - **Study**: the 22 Major Arcana, each with upright and reversed meanings, keywords, its ruling element/planet and a question to sit with. Keyboard friendly (← → browse, R flips the card, Esc closes).
-- **The Fool's journey**: the 22 Major Arcana read as one story. A marionette walks from card to card while the backdrop melts into the next one, and changes into each card's figure on arrival (← → to walk, tap a dot to jump).
+- **The Fool's journey**: the 22 Major Arcana read as one story. The character is cut out of each card (`scripts/cutouts.cjs`), hangs from strings and walks to the next card while the backdrop melts into it; on the way it becomes the next card's character, and on arrival the card is put back together as it is (← → to walk, tap a dot to jump).
 - **Draw**: one-card or Past · Present · Future spreads. Cards are shuffled with Fisher–Yates, flip in 3D, and about two in five come out reversed.
 - Responsive, respects `prefers-reduced-motion`, accessible dialog and labelled controls.
 

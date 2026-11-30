@@ -157,3 +157,7 @@ function numeralValue(c: Card): number {
 }
 
 export const cardImage = (c: Card) => `${import.meta.env.BASE_URL}cards/${String(c.id).padStart(2, '0')}.png`;
+/** The character cut out of the card (transparent PNG, same size and position as the card). */
+export const figImage = (c: Card) => `${import.meta.env.BASE_URL}cards/fig/${String(c.id).padStart(2, '0')}.png`;
+/** The card with the character's place left empty. */
+export const emptyImage = (c: Card) => `${import.meta.env.BASE_URL}cards/empty/${String(c.id).padStart(2, '0')}.png`;
