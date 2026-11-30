@@ -35,6 +35,5 @@ Deploy: Cloudflare Pages, build command `npm run build`, output directory `dist`
 
 Card images: *Tarot de Marseille* by Nicolas Conver (1760), reedition files by the Tarot World Project on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Tarot_de_Marseille_by_Nicolas_Conver) (**CC BY-SA 4.0**, 22 files named `<card> Nicolas Conver Tarot 1760.jpg`). Converted to high-contrast two-ink engravings with `scripts/engrave-cards.mjs` (cropped to the frame, thresholded and halftoned). The engraved cards in `public/cards/` are adaptations and are therefore shared under **CC BY-SA 4.0** as well.
 The card meanings use the common (Rider-Waite) names; Justice is VIII and Strength XI, following the Marseille numbering printed on the cards.
-Corner ornament: *Lace Pattern (USA), 1901-10* (CH 18482031), Cooper Hewitt, Smithsonian Design Museum, **public domain**, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lace_Pattern_(USA),_1901%E2%80%9310_(CH_18482031).jpg).
 Card meanings are original text written for this project.
 Fonts: Ballet, Cormorant Garamond and Cormorant SC (SIL Open Font License) via Google Fonts.
