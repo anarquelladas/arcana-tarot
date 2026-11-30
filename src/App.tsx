@@ -8,6 +8,10 @@ export default function App() {
   return (
     <>
       <div className="sky" aria-hidden="true" />
+      {/* marco de la pagina: filete fino y cuatro esquinas ornamentales (una sola pieza espejada por CSS) */}
+      <div className="frame" aria-hidden="true">
+        <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
+      </div>
       <header className="top">
         <h1>Arcana</h1>
         <p className="sub caps">a tarot study companion</p>
@@ -18,7 +22,7 @@ export default function App() {
       </header>
       <main>{view === 'study' ? <Study /> : <Draw />}</main>
       <footer className="foot">
-        Card images: Rider-Waite-Smith deck (Pamela Colman Smith, 1909), public domain, adapted as engravings; via Wikimedia Commons. Meanings written for this project.
+        Card images: Rider-Waite-Smith deck (Pamela Colman Smith, 1909), public domain, adapted as engravings; via Wikimedia Commons. Corner lace: Cooper Hewitt, Smithsonian Design Museum (public domain). Meanings written for this project.
         <br />
         Part of the <a href="https://arcanasacra.net">Arcana Sacra</a> portfolio.
       </footer>

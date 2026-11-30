@@ -34,5 +34,6 @@ Deploy: Cloudflare Pages, build command `npm run build`, output directory `dist`
 ## Credits
 
 Card images: Rider-Waite-Smith deck, illustrated by Pamela Colman Smith (1909), **public domain**, converted to high-contrast two-ink engravings with `scripts/engrave-cards.mjs`. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck).
+Corner ornament: *Lace Pattern (USA), 1901-10* (CH 18482031), Cooper Hewitt, Smithsonian Design Museum, **public domain**, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lace_Pattern_(USA),_1901%E2%80%9310_(CH_18482031).jpg).
 Card meanings are original text written for this project.
 Fonts: Ballet, Cormorant Garamond and Cormorant SC (SIL Open Font License) via Google Fonts.
