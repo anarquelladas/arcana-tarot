@@ -11,9 +11,7 @@ export default function App() {
       {/* marco de la pagina: filete fino y cuatro esquinas ornamentales (una sola pieza espejada por CSS) */}
       <div className="frame" aria-hidden="true">
         <span className="o corner tl" /><span className="o corner tr" /><span className="o corner bl" /><span className="o corner br" />
-        <span className="o plume bc-l" /><span className="o plume bc-r" />
-        <span className="o side sl-1" /><span className="o side sr-1" /><span className="o side sl-2" /><span className="o side sr-2" />
-      </div>
+              </div>
       <header className="top">
         <h1>Arcana</h1>
         <p className="sub caps">a tarot study companion</p>

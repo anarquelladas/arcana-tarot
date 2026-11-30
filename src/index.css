@@ -40,27 +40,18 @@ img { max-width: 100%; display: block; }
     linear-gradient(var(--bg-2), var(--bg));
 }
 
-/* marco: filete fino y ornamentos de rocalla (Cuvillies, 1738) FIJOS a la ventana: enmarcan toda la pantalla mientras se hace scroll.
-   Las esquinas son tan grandes que se solapan en los laterales; abajo, un penacho simetrico (dos copias espejadas) une las esquinas inferiores. */
+/* marco: cartucho de rocalla COMPLETO (Cuvillies, 1738, lamina 20). La pieza es un cuarto del cartucho; los cuatro cuartos, espejados,
+   se juntan en los ejes y forman el marco entero ajustado a la ventana (fijo mientras se hace scroll). Sin degradados ni cortes. */
 #root { position: relative; min-height: 100vh; }
-.frame { position: fixed; inset: 0; z-index: 0; pointer-events: none; --pw: clamp(130px, 17vw, 250px); --sw: clamp(120px, 15vw, 230px); }
-.frame::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(233, 223, 200, .14); }
-.o { position: absolute; background-repeat: no-repeat; background-size: contain; opacity: .55; }
-.corner { width: min(clamp(150px, 24vw, 350px), 46vh); aspect-ratio: 714 / 900; background-image: url('/ornaments/corner.png'); background-position: top left; mask-image: linear-gradient(to right, #000 62%, transparent 99%), linear-gradient(to bottom, #000 70%, transparent 99%); mask-composite: intersect; -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 99%), linear-gradient(to bottom, #000 70%, transparent 99%); -webkit-mask-composite: source-in; }
+.frame { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.frame::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(233, 223, 200, .12); }
+.o { position: absolute; width: calc(50% + 1px); height: calc(50% + 1px); background: url('/ornaments/corner.png') center / 100% 100% no-repeat; opacity: .42; }
 .corner.tl { top: 0; left: 0; }
 .corner.tr { top: 0; right: 0; transform: scaleX(-1); }
 .corner.bl { bottom: 0; left: 0; transform: scaleY(-1); }
 .corner.br { bottom: 0; right: 0; transform: scale(-1, -1); }
-.plume { width: var(--pw); aspect-ratio: 900 / 710; background-image: url('/ornaments/plume.png'); background-position: bottom right; }
-.plume.bc-l { bottom: 0; left: calc(50% - var(--pw)); }
-.plume.bc-r { bottom: 0; left: 50%; transform: scaleX(-1); }
-/* laterales: una pieza a media altura de cada lado (rellena el hueco entre esquinas en pantallas altas) */
-.side { width: var(--sw); aspect-ratio: 728 / 900; background-image: url('/ornaments/side.png'); background-position: top left; mask-image: linear-gradient(to right, #000 62%, transparent 99%), linear-gradient(to bottom, #000 70%, transparent 99%); mask-composite: intersect; -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 99%), linear-gradient(to bottom, #000 70%, transparent 99%); -webkit-mask-composite: source-in; top: 50%; margin-top: calc(var(--sw) * -.618); }
-.side.sl-1 { left: 0; }
-.side.sr-1 { right: 0; transform: scaleX(-1); }
-.side.sl-2, .side.sr-2 { display: none; }
 header.top, main, .foot { position: relative; z-index: 1; }
-@media (max-width: 720px) { .corner { width: 27vw; opacity: .5; } .plume { --pw: 24vw; opacity: .45; } .side { display: none; } .frame::before { inset: 8px; } .foot { padding-bottom: calc(26vw * .95 + 2rem); } }
+@media (max-width: 720px) { .o { opacity: .3; } .frame::before { inset: 8px; } }
 
 /* header */
 .top { text-align: center; padding: 2.6rem 1rem 1rem; }
@@ -74,7 +65,7 @@ header.top, main, .foot { position: relative; z-index: 1; }
 
 main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo: deja libres las esquinas del marco */
 .lead { text-align: center; max-width: 36rem; margin: 0 auto 1.8rem; color: var(--ink-dim); font-style: italic; }
-.foot { text-align: center; max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem calc(clamp(130px, 17vw, 250px) * .95 + 2rem); font-size: .85rem; color: var(--ink-dim); }
+.foot { text-align: center; max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 3rem; font-size: .85rem; color: var(--ink-dim); }
 
 /* study grid */
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.6rem 1.2rem; }
@@ -145,4 +136,4 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
 }
 
 /* los textos sobre el marco llevan un halo oscuro para leerse sobre el ornamento */
-.lead, .tile-name, .sub, .foot, .pos, .nm { text-shadow: 0 0 8px #0e0d0b, 0 0 3px #0e0d0b; }
+.lead, .tile-name, .sub, .foot, .pos, .nm { text-shadow: 0 0 10px #0e0d0b, 0 0 4px #0e0d0b, 0 0 2px #0e0d0b; }
