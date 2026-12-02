@@ -153,8 +153,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
 .journey .left { justify-self: end; }
 .journey .dots { max-width: 250px; margin-bottom: 0; }
 .bd { position: absolute; inset: -30px; background-size: cover; background-position: center; filter: blur(16px) brightness(.55); opacity: .5; }
-.bd-b { opacity: 0; transition: opacity var(--ms, 1.8s) ease-in-out; }
-.bd-b.in { opacity: .5; }
+.bd-b { opacity: 0; transition: opacity .45s; } /* se va a la vez que la tira de pelicula */
+.bd-b.in { opacity: .5; transition: opacity var(--ms, 1.8s) ease-in-out; }
 .strip { position: absolute; left: 0; top: 0; height: 100%; width: 100%; transition: transform calc(var(--ms, 1.8s) * .82) cubic-bezier(.5, .05, .3, 1) calc(var(--ms, 1.8s) * .18); }
 .slot { position: absolute; top: var(--top, 62px); width: var(--slot); display: flex; justify-content: center; }
 .slot img { width: 76%; aspect-ratio: 560 / 1131; border-radius: 5px; border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(0, 0, 0, .7); opacity: .28; transform: scale(.82); transition: opacity .9s, transform .9s var(--ease); }
@@ -190,7 +190,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
 @media (max-width: 720px) { .journey { grid-template-columns: 1fr; } .journey .left { justify-self: center; } .chapter { text-align: center; margin: 0 auto; } .chapter .pager { justify-content: center; } .chapter .hint { text-align: center; } }
 
 /* sin recuadro en reposo; al caminar aparece una tira de pelicula (negativo) alrededor de la carta, con las perforaciones corriendo */
-.bd-a { opacity: 0; transition: opacity .5s; }
+.bd-a { opacity: 0; transition: opacity .45s; }
 .stage.walking .bd-a { opacity: .5; }
 .stage::before, .stage::after { content: ''; position: absolute; left: 0; right: 0; height: 24px; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .45s;
   background-color: #070605;
