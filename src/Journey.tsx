@@ -15,12 +15,11 @@ export default function Journey() {
   const [pos, setPos] = useState(0); // card the character is walking to / standing on
   const [walking, setWalking] = useState(false);
   const [ms, setMs] = useState(2200);
-  const [width, setWidth] = useState(900);
-  const stage = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(1200);
   const timers = useRef<number[]>([]);
 
   useEffect(() => {
-    const measure = () => setWidth(stage.current?.clientWidth ?? 900);
+    const measure = () => setWidth(window.innerWidth);
     measure();
     window.addEventListener('resize', measure);
     cards.forEach((c) => { [figImage(c), emptyImage(c)].forEach((u) => { new Image().src = u; }); }); // so nothing flashes mid-walk
@@ -28,7 +27,7 @@ export default function Journey() {
   }, []);
 
   const mobile = width < 720;
-  const slot = mobile ? 170 : 260;
+  const slot = mobile ? 190 : 250; // the window shows exactly one card
   const cw = slot * 0.76;
   const ch = (cw * 1131) / 560;
   const top = mobile ? 52 : 62;
@@ -53,7 +52,7 @@ export default function Journey() {
 
   const c = cards[idx];
   const target = cards[pos];
-  const shift = width / 2 - (pos * slot + slot / 2);
+  const shift = -(pos * slot);
   const reached = idx === cards.length - 1 && !walking;
   const bx = box(c.id);
   const stringTop = top - 8 + (bx.t / 100) * ch; // the strings run from the bar at the top of the stage down to the character's head
@@ -62,7 +61,9 @@ export default function Journey() {
     <section aria-label="The Fool's Journey">
       <p className="lead">One story in twenty-two chapters. The Fool steps out of each card and walks to the next, becoming its character on the way.</p>
 
-      <div className={`stage${walking ? ' walking' : ''}`} ref={stage}
+      <div className="journey">
+      <div className="left">
+      <div className={`stage${walking ? ' walking' : ''}`}
         style={{ ['--ms' as string]: `${ms}ms`, ['--slot' as string]: `${slot}px`, ['--top' as string]: `${top}px`, height: top + ch + 24 }}>
         {/* the backdrop of the card we leave melts into the backdrop of the card we reach */}
         <div className="bd bd-a" style={{ backgroundImage: `url(${cardImage(c)})` }} aria-hidden="true" />
@@ -97,6 +98,7 @@ export default function Journey() {
             aria-label={`Go to ${k.name}`} aria-current={i === idx ? 'step' : undefined} title={`${k.numeral} · ${k.name}`} />
         ))}
       </nav>
+      </div>
 
       <article className={`chapter ${walking ? 'away' : ''}`} aria-live="polite">
         <p className="caps small">Chapter {idx + 1} of {cards.length} · {c.numeral}</p>
@@ -111,6 +113,7 @@ export default function Journey() {
         </div>
         <p className="hint small">← → to walk on · tap a dot to jump</p>
       </article>
+      </div>
     </section>
   );
 }
