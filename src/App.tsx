@@ -14,7 +14,7 @@ export default function App() {
         <span className="o corner tl" /><span className="o corner tr" />
       </div>
       <header className="top">
-        <h1>Arcana</h1>
+        <h1>Arcana Sacra</h1>
         <p className="sub caps">a tarot study companion</p>
         <nav className="tabs" aria-label="Sections">
           <button className={view === 'study' ? 'on' : ''} onClick={() => setView('study')} aria-pressed={view === 'study'}>Study the cards</button>
