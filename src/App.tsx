@@ -33,7 +33,7 @@ export default function App() {
       </header>
       <main>{view === 'study' ? <Study /> : view === 'journey' ? <Journey /> : view === 'quiz' ? <Quiz /> : <Draw />}</main>
       <footer className="foot">
-        Card images: Tarot de Marseille by Nicolas Conver (1760), via Tarot World Project, Wikimedia Commons (CC BY-SA 4.0); adapted as ink engravings, shared under the same licence. Ornaments: Jean-François de Cuvilliés, engravings (1738, public domain; Google Art Project, Cooper Hewitt). Meanings written for this project.
+        Card images: Tarot de Marseille by Nicolas Conver (1760), via Tarot World Project, Wikimedia Commons (CC BY-SA 4.0); adapted as ink engravings, shared under the same licence. Ornaments: Jean-François de Cuvilliés, engravings (1738, public domain; Google Art Project, Cooper Hewitt). Page frame and metal charms generated with Google Gemini by the site owner. Meanings written for this project.
         <br />
         Part of the <a href="https://arcanasacra.net">Arcana Sacra</a> portfolio.
       </footer>
