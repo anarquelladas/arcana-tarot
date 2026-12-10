@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { cards, cardImage, type Card } from './data/cards';
 import Journey from './Journey';
+import Quiz from './Quiz';
+import { lore } from './data/lore';
 
-type View = 'study' | 'journey' | 'draw';
+type View = 'study' | 'journey' | 'draw' | 'quiz';
 
 // pocos objetos metalicos colgados de algunas cartas (uno por carta, sutiles)
 const TRINKETS: Record<number, string> = {
@@ -26,9 +28,10 @@ export default function App() {
           <button className={view === 'study' ? 'on' : ''} onClick={() => setView('study')} aria-pressed={view === 'study'}>Study the cards</button>
           <button className={view === 'journey' ? 'on' : ''} onClick={() => setView('journey')} aria-pressed={view === 'journey'}>The Fool&rsquo;s journey</button>
           <button className={view === 'draw' ? 'on' : ''} onClick={() => setView('draw')} aria-pressed={view === 'draw'}>Draw a spread</button>
+          <button className={view === 'quiz' ? 'on' : ''} onClick={() => setView('quiz')} aria-pressed={view === 'quiz'}>Test yourself</button>
         </nav>
       </header>
-      <main>{view === 'study' ? <Study /> : view === 'journey' ? <Journey /> : <Draw />}</main>
+      <main>{view === 'study' ? <Study /> : view === 'journey' ? <Journey /> : view === 'quiz' ? <Quiz /> : <Draw />}</main>
       <footer className="foot">
         Card images: Tarot de Marseille by Nicolas Conver (1760), via Tarot World Project, Wikimedia Commons (CC BY-SA 4.0); adapted as ink engravings, shared under the same licence. Ornaments: Jean-François de Cuvilliés, engravings (1738, public domain; Google Art Project, Cooper Hewitt). Meanings written for this project.
         <br />
@@ -102,6 +105,7 @@ function Reader({ index, onClose, onMove }: { index: number; onClose: () => void
           <ul className="chips">{side.keywords.map((k) => <li key={k}>{k}</li>)}</ul>
           <p className="meaning">{side.meaning}</p>
           <p className="question"><span className="caps small">Sit with this</span><br />{c.question}</p>
+          <Lore id={c.id} onJump={(id) => { setRev(false); onMove(cards.findIndex((x) => x.id === id)); }} />
           <div className="pager">
             <button onClick={() => go(-1)} aria-label="Previous card">← {cards[(index + cards.length - 1) % cards.length].name}</button>
             <button onClick={() => go(1)} aria-label="Next card">{cards[(index + 1) % cards.length].name} →</button>
@@ -109,6 +113,27 @@ function Reader({ index, onClose, onMove }: { index: number; onClose: () => void
           <p className="hint small">← → to browse · R to flip · Esc to close</p>
         </div>
       </article>
+    </div>
+  );
+}
+
+function Lore({ id, onJump }: { id: number; onJump: (id: number) => void }) {
+  const l = lore[id];
+  if (!l) return null;
+  return (
+    <div className="lore">
+      <dl className="corr">
+        <div><dt>Element</dt><dd>{l.element}</dd></div>
+        {l.planetOrSign !== l.element && <div><dt>Ruled by</dt><dd>{l.planetOrSign}</dd></div>}
+        <div><dt>Hebrew</dt><dd><span className="glyph" lang="he">{l.hebrew.glyph}</span> {l.hebrew.name}, &ldquo;{l.hebrew.meaning}&rdquo;</dd></div>
+        <div><dt>Tree of Life</dt><dd>Path {l.path.number} · {l.path.from} to {l.path.to}</dd></div>
+      </dl>
+      <p className="caps small">In the engraving</p>
+      <ul className="syms">{l.symbols.map((s) => <li key={s.what}><strong>{s.what}.</strong> {s.meaning}</li>)}</ul>
+      <p className="caps small">The shadow</p>
+      <p className="shadow">{l.shadow}</p>
+      <p className="caps small">Pairs well with</p>
+      <ul className="pairs">{l.combos.map((c) => { const o = cards.find((x) => x.id === c.with)!; return <li key={c.with}><button onClick={() => onJump(c.with)}>{o.name}</button><span>{c.text}</span></li>; })}</ul>
     </div>
   );
 }
