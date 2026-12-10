@@ -4,6 +4,12 @@ import Journey from './Journey';
 
 type View = 'study' | 'journey' | 'draw';
 
+// pocos objetos metalicos colgados de algunas cartas (uno por carta, sutiles)
+const TRINKETS: Record<number, string> = {
+  0: 'acorn', 1: 'ring', 2: 'moon', 3: 'heart', 4: 'crest', 5: 'cross', 6: 'locket',
+  9: 'compass', 10: 'coin', 11: 'key', 13: 'hand', 15: 'padlock', 17: 'star', 18: 'eye', 20: 'feather',
+}
+
 export default function App() {
   const [view, setView] = useState<View>('study');
   return (
@@ -44,6 +50,7 @@ function Study() {
           <li key={c.id}>
             <button className="tile" onClick={() => setOpen(i)} aria-label={`${c.name}, open meaning`}>
               <img src={cardImage(c)} alt="" loading="lazy" />
+              {TRINKETS[c.id] && <img className={`trinket t${c.id % 2}`} src={`/trinkets/${TRINKETS[c.id]}.webp`} alt="" aria-hidden="true" />}
               <span className="tile-name caps">{c.numeral} · {c.name}</span>
             </button>
           </li>
