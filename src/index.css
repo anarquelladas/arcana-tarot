@@ -205,8 +205,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
 /* PRUEBA: marco nuevo (Gemini) a pantalla completa con ventana transparente; el contenido se desplaza por dentro */
 @media (min-width: 721px) {
   .o.corner.tl, .o.corner.tr, .frame::before { display: none; }
-  .frame { z-index: 0; background: url('/ornaments/frame-window.webp') center / 100% 100% no-repeat; }
-  html.frame-b .frame { background-image: url('/ornaments/frame-window-b.webp'); }
+  .frame { z-index: 0; background: url('/ornaments/frame-relief.webp') center / 100% 100% no-repeat; }
   header.top, main { max-width: 74vw; margin-left: auto; margin-right: auto; }
   header.top { padding-top: 22vh; }
   main { padding-bottom: 24vh; }
