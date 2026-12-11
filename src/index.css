@@ -308,3 +308,13 @@ main :is(.tile, .flip, .qimg, .slot img, .ranks button, .suitbar button, .opt, .
 }
 /* las cartas con halo propio conservan el de sus charms */
 main .tile .trinket { filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .75)); }
+
+/* The Fool's journey: una sola mancha negra muy fundida recoge todo el bloque (carta, tira, puntos, texto y botones) */
+.journey { position: relative; isolation: isolate; }
+.journey::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: -4rem -5rem;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, #0e0d0b 0%, #0e0d0b 55%, rgba(14, 13, 11, .75) 72%, transparent 100%);
+  filter: blur(14px);
+}
+@media (max-width: 720px) { .journey::before { inset: -2rem -1rem; } }
