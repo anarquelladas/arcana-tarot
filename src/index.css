@@ -151,7 +151,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
 .stage { position: relative; overflow: hidden; margin: 0 auto 1rem; width: var(--slot); }
 .journey { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; max-width: 960px; margin: 0 auto; }
 .journey .left { justify-self: end; }
-.journey .dots { max-width: 250px; margin-bottom: 0; }
+.journey .dots { grid-column: 1 / -1; max-width: none; flex-wrap: nowrap; justify-content: center; gap: clamp(5px, 1vw, 10px); margin: 0 0 .4rem; } /* una sola linea, arriba y centrada */
 .bd { position: absolute; inset: -30px; background-size: cover; background-position: center; filter: blur(16px) brightness(.55); opacity: .5; }
 .bd-b { opacity: 0; transition: opacity .45s; } /* se va a la vez que la tira de pelicula */
 .bd-b.in { opacity: .5; transition: opacity var(--ms, 1.8s) ease-in-out; }
