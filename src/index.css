@@ -213,11 +213,14 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
   .fr { display: block; position: absolute; pointer-events: none; }
   .fr.top { top: 0; left: 0; right: 0; height: calc(900 * var(--s)); background: url('/ornaments/frame-top.webp') top center / 100% 100% no-repeat; }
   .fr.bot { bottom: 0; left: 0; right: 0; height: calc(432 * var(--s)); background: url('/ornaments/frame-bottom.webp') bottom center / 100% 100% no-repeat;
-    -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
-  .fr.sl, .fr.sr { top: calc(900 * var(--s)); bottom: calc(432 * var(--s)); width: calc(600 * var(--s)); background-repeat: repeat-y; background-size: 100% auto;
-    -webkit-mask-image: linear-gradient(#000 calc(100% - 9vw), transparent); mask-image: linear-gradient(#000 calc(100% - 9vw), transparent); }
+    }
+  /* los lados terminan con un tramo propio (::after) que enlaza justo con el cierre; el bucle se reescala (round) para acabar siempre en el mismo punto */
+  .fr.sl, .fr.sr { top: calc(900 * var(--s)); bottom: calc(612 * var(--s)); width: calc(600 * var(--s)); background-repeat: no-repeat round; background-size: 100% auto; }
+  .fr.sl::after, .fr.sr::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(180 * var(--s)); background-size: 100% 100%; }
   .fr.sl { left: 0; background-image: url('/ornaments/frame-side-l.webp'); }
+  .fr.sl::after { background-image: url('/ornaments/frame-side-l-end.webp'); }
   .fr.sr { right: 0; background-image: url('/ornaments/frame-side-r.webp'); }
+  .fr.sr::after { background-image: url('/ornaments/frame-side-r-end.webp'); }
   header.top, main { max-width: 74vw; margin-left: auto; margin-right: auto; }
   header.top { min-height: calc(900 * var(--s)); padding-top: calc(280 * var(--s) + .8rem); }
   main { padding-bottom: 3rem; }
