@@ -151,7 +151,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
 .stage { position: relative; overflow: hidden; margin: 0 auto 1rem; width: var(--slot); }
 .journey { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; max-width: 960px; margin: 0 auto; }
 .journey .left { justify-self: end; }
-.journey .dots { max-width: 250px; margin-bottom: 0; }
+.journey .dots { grid-column: 1 / -1; max-width: none; flex-wrap: nowrap; justify-content: center; gap: clamp(5px, 1vw, 10px); margin: 0 0 .4rem; } /* una sola linea, arriba y centrada */
 .bd { position: absolute; inset: -30px; background-size: cover; background-position: center; filter: blur(16px) brightness(.55); opacity: .5; }
 .bd-b { opacity: 0; transition: opacity .45s; } /* se va a la vez que la tira de pelicula */
 .bd-b.in { opacity: .5; transition: opacity var(--ms, 1.8s) ease-in-out; }
@@ -202,13 +202,25 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
 @keyframes filmroll { to { background-position: -32px center; } }
 @keyframes flicker { 50% { filter: brightness(.94) contrast(1.04); } }
 
-/* PRUEBA: marco nuevo (Gemini) a pantalla completa con ventana transparente; el contenido se desplaza por dentro */
+/* marco en piezas (Gemini): arriba el cartucho que rodea titulo y menu (se va con el scroll), a los lados una tira que se repite en bucle
+   (el tramo va y vuelve reflejado, asi no hay costura) y abajo el cierre. Todo escala con el ancho de la ventana (--s = 1px de la imagen original). */
+.fr { display: none; }
 @media (min-width: 721px) {
+  :root { --s: calc(100vw / 2688); }
   .o.corner.tl, .o.corner.tr, .frame::before { display: none; }
-  .frame { z-index: 0; background: url('/ornaments/frame-relief-alpha.webp') center / 100% 100% no-repeat; }
+  .frame { position: absolute; inset: 0; z-index: 0; background: none; }
+  #root { padding-bottom: calc(432 * var(--s)); }
+  .fr { display: block; position: absolute; pointer-events: none; }
+  .fr.top { top: 0; left: 0; right: 0; height: calc(900 * var(--s)); background: url('/ornaments/frame-top.webp') top center / 100% 100% no-repeat; }
+  .fr.bot { bottom: 0; left: 0; right: 0; height: calc(432 * var(--s)); background: url('/ornaments/frame-bottom.webp') bottom center / 100% 100% no-repeat;
+    -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+  .fr.sl, .fr.sr { top: calc(900 * var(--s)); bottom: calc(432 * var(--s)); width: calc(600 * var(--s)); background-repeat: repeat-y; background-size: 100% auto;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 9vw), transparent); mask-image: linear-gradient(#000 calc(100% - 9vw), transparent); }
+  .fr.sl { left: 0; background-image: url('/ornaments/frame-side-l.webp'); }
+  .fr.sr { right: 0; background-image: url('/ornaments/frame-side-r.webp'); }
   header.top, main { max-width: 74vw; margin-left: auto; margin-right: auto; }
-  header.top { padding-top: 22vh; }
-  main { padding-bottom: 24vh; }
+  header.top { min-height: calc(900 * var(--s)); padding-top: calc(280 * var(--s) + .8rem); }
+  main { padding-bottom: 3rem; }
 }
 
 /* trinkets metalicos colgados del borde de algunas cartas */
@@ -296,3 +308,25 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem 9rem; } /* abajo
 .ranks { gap: .3rem; }
 .ranks button { min-width: 2.7rem; height: 2.7rem; font-size: .95rem; }
 .ranks li:nth-child(n+11) button { padding: 0 .8rem; }
+
+/* halo negro muy fundido tras el contenido (no tras el titulo ni la barra de pestanas): sigue la forma de cada
+   elemento (letras, cartas, botones), no es un recuadro, y asi el grabado del marco no molesta la lectura */
+main :is(p, h2, h3, li, dt, dd, strong, em, label, .caps, .small) {
+  text-shadow: 0 0 3px #0e0d0b, 0 0 6px #0e0d0b, 0 0 9px #0e0d0b, 0 0 14px #0e0d0b, 0 0 14px #0e0d0b, 0 0 22px #0e0d0b, 0 0 22px #0e0d0b,
+    0 0 32px #0e0d0b, 0 0 32px #0e0d0b, 0 0 46px #0e0d0b, 0 0 60px rgba(14, 13, 11, .9), 0 0 60px rgba(14, 13, 11, .9);
+}
+main :is(.tile, .flip, .qimg, .slot img, .ranks button, .suitbar button, .opt, .cta, .ghost, .switch, .dots) {
+  filter: drop-shadow(0 0 14px #0e0d0b) drop-shadow(0 0 28px #0e0d0b) drop-shadow(0 0 48px rgba(14, 13, 11, .95));
+}
+/* las cartas con halo propio conservan el de sus charms */
+main .tile .trinket { filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .75)); }
+
+/* The Fool's journey: una sola mancha negra muy fundida recoge todo el bloque (carta, tira, puntos, texto y botones) */
+.journey { position: relative; isolation: isolate; }
+.journey::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: -4rem -5rem;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, #0e0d0b 0%, #0e0d0b 55%, rgba(14, 13, 11, .75) 72%, transparent 100%);
+  filter: blur(14px);
+}
+@media (max-width: 720px) { .journey::before { inset: -2rem -1rem; } }

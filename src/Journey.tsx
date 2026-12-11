@@ -62,6 +62,12 @@ export default function Journey() {
       <p className="lead">One story in twenty-two chapters. The Fool steps out of each card and walks to the next, becoming its character on the way.</p>
 
       <div className="journey">
+      <nav className="dots" aria-label="Chapters">
+        {cards.map((k, i) => (
+          <button key={k.id} className={`dot${i <= pos ? ' passed' : ''}${i === idx ? ' here' : ''}`} onClick={() => go(i)} disabled={walking}
+            aria-label={`Go to ${k.name}`} aria-current={i === idx ? 'step' : undefined} title={`${k.numeral} · ${k.name}`} />
+        ))}
+      </nav>
       <div className="left">
       <div className={`stage${walking ? ' walking' : ''}`}
         style={{ ['--ms' as string]: `${ms}ms`, ['--slot' as string]: `${slot}px`, ['--top' as string]: `${top}px`, height: top + ch + 24 }}>
@@ -92,12 +98,6 @@ export default function Journey() {
         </div>
       </div>
 
-      <nav className="dots" aria-label="Chapters">
-        {cards.map((k, i) => (
-          <button key={k.id} className={`dot${i <= pos ? ' passed' : ''}${i === idx ? ' here' : ''}`} onClick={() => go(i)} disabled={walking}
-            aria-label={`Go to ${k.name}`} aria-current={i === idx ? 'step' : undefined} title={`${k.numeral} · ${k.name}`} />
-        ))}
-      </nav>
       </div>
 
       <article className={`chapter ${walking ? 'away' : ''}`} aria-live="polite">
