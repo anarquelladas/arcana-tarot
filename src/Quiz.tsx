@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { cards, cardImage, type Card } from './data/cards';
 import { lore } from './data/lore';
+import { suits, stages, minor } from './data/minor';
 
 interface Question { prompt: string; image?: string; options: string[]; answer: string; note: string }
 
@@ -34,12 +35,25 @@ const makers: ((c: Card) => Question)[] = [
   (c) => { const s = pick(lore[c.id].symbols); return { prompt: `In the engraving of ${c.name}, "${s.what}" usually stands for…`, options: choices(mask(s.meaning, c.name), cards.flatMap((x) => lore[x.id].symbols.map((y) => mask(y.meaning, x.name)))), answer: mask(s.meaning, c.name), note: `${c.name}: ${s.what}. ${s.meaning}` }; },
 ];
 
-function buildRound(): Question[] {
+const suitName = (id: string) => suits.find((s) => s.id === id)!.name;
+const minorMakers: (() => Question)[] = [
+  () => { const s = pick(suits); return { prompt: `Which suit deals with ${s.domain}?`, options: suits.map((x) => x.name), answer: s.name, note: `${s.name} (${s.element}): ${s.essence}` }; },
+  () => { const s = pick(stages.filter((x) => x.rank > 1)); return { prompt: `In a minor card, the number ${s.rank} marks which chapter of the story?`, options: choices(s.phase, stages.map((x) => x.phase)), answer: s.phase, note: `${s.label}: ${s.phase}. ${s.essence}` }; },
+  () => { const m = pick(minor.filter((x) => x.rank <= 10)); const st = stages.find((x) => x.rank === m.rank)!; return { prompt: `${suitName(m.suit)} (${suits.find((x) => x.id === m.suit)!.domain}) + ${st.label} (${st.phase}). What does the sum suggest?`, options: choices(m.upright.meaning, minor.map((x) => x.upright.meaning)), answer: m.upright.meaning, note: `${m.name}. ${m.formula}` }; },
+  () => { const m = pick(minor); const k = shuffle(m.upright.keywords).join(', '); return { prompt: `Upright, a minor card of ${suitName(m.suit)} speaks of ${k}. Which card?`, options: choices(m.name, minor.filter((x) => x.suit === m.suit).map((x) => x.name)), answer: m.name, note: `${m.name}. ${m.formula}` }; },
+  () => { const m = pick(minor.filter((x) => x.rank <= 10)); return { prompt: `Which suit and chapter make ${m.name}?`, options: choices(`${suitName(m.suit)} + ${stages.find((x) => x.rank === m.rank)!.phase}`, minor.filter((x) => x.rank <= 10).map((x) => `${suitName(x.suit)} + ${stages.find((y) => y.rank === x.rank)!.phase}`)), answer: `${suitName(m.suit)} + ${stages.find((x) => x.rank === m.rank)!.phase}`, note: m.formula }; },
+];
+
+export type Mode = 'major' | 'minor' | 'both';
+function buildRound(mode: Mode = 'major'): Question[] {
+  if (mode === 'minor') return Array.from({ length: ROUND }, (_, i) => minorMakers[(i + Math.floor(Math.random() * 3)) % minorMakers.length]());
+  if (mode === 'both') return shuffle([...buildRound('major').slice(0, 5), ...buildRound('minor').slice(0, 5)]);
   const deck = shuffle(cards).slice(0, ROUND);
   return deck.map((c, i) => makers[i % 2 === 0 ? Math.floor(Math.random() * makers.length) : (i * 3 + 1) % makers.length](c));
 }
 
 export default function Quiz() {
+  const [mode, setMode] = useState<Mode>('major');
   const [round, setRound] = useState<Question[]>(() => buildRound());
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
@@ -61,7 +75,7 @@ export default function Quiz() {
     }
     setChosen(null); setI(i + 1);
   };
-  const again = () => { setRound(buildRound()); setI(0); setScore(0); setChosen(null); setMissed([]); };
+  const again = (m: Mode = mode) => { setMode(m); setRound(buildRound(m)); setI(0); setScore(0); setChosen(null); setMissed([]); };
 
   if (done) {
     const verdict = score >= 9 ? 'The cards know you well.' : score >= 6 ? 'A steady reader.' : score >= 3 ? 'The deck still keeps secrets.' : 'Back to the cards, then.';
@@ -76,13 +90,18 @@ export default function Quiz() {
             <ul>{missed.map((m, k) => <li key={k}><strong>{m.answer.length > 60 ? m.note.split(':')[0] : m.answer}</strong><span>{m.note}</span></li>)}</ul>
           </div>
         )}
-        <button className="ghost" onClick={again}>Deal a new round</button>
+        <button className="ghost" onClick={() => again()}>Deal a new round</button>
       </section>
     );
   }
 
   return (
     <section className="quiz" aria-label="Test yourself">
+      {i === 0 && !chosen && (
+        <div className="switch center" role="group" aria-label="What to practise">
+          {(['major', 'minor', 'both'] as Mode[]).map((m) => <button key={m} className={mode === m ? 'on' : ''} aria-pressed={mode === m} onClick={() => again(m)}>{m === 'major' ? 'Major arcana' : m === 'minor' ? 'Minor arcana' : 'Both'}</button>)}
+        </div>
+      )}
       <p className="caps small">Question {i + 1} of {round.length} · Score {score}</p>
       <div className="qbar" aria-hidden="true"><span style={{ width: `${(i / round.length) * 100}%` }} /></div>
       {q.image && <img className="qimg" src={q.image} alt="A tarot card, name hidden" />}

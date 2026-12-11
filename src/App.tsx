@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { cards, cardImage, type Card } from './data/cards';
 import Journey from './Journey';
 import Quiz from './Quiz';
+import Minor from './Minor';
 import { lore } from './data/lore';
 
-type View = 'study' | 'journey' | 'draw' | 'quiz';
+type View = 'study' | 'minor' | 'journey' | 'draw' | 'quiz';
 
 // pocos objetos metalicos colgados de algunas cartas (uno por carta, sutiles)
 const TRINKETS: Record<number, string> = {
@@ -26,12 +27,13 @@ export default function App() {
         <p className="sub caps">a tarot study companion</p>
         <nav className="tabs" aria-label="Sections">
           <button className={view === 'study' ? 'on' : ''} onClick={() => setView('study')} aria-pressed={view === 'study'}>Study the cards</button>
+          <button className={view === 'minor' ? 'on' : ''} onClick={() => setView('minor')} aria-pressed={view === 'minor'}>Minor arcana</button>
           <button className={view === 'journey' ? 'on' : ''} onClick={() => setView('journey')} aria-pressed={view === 'journey'}>The Fool&rsquo;s journey</button>
           <button className={view === 'draw' ? 'on' : ''} onClick={() => setView('draw')} aria-pressed={view === 'draw'}>Draw a spread</button>
           <button className={view === 'quiz' ? 'on' : ''} onClick={() => setView('quiz')} aria-pressed={view === 'quiz'}>Test yourself</button>
         </nav>
       </header>
-      <main>{view === 'study' ? <Study /> : view === 'journey' ? <Journey /> : view === 'quiz' ? <Quiz /> : <Draw />}</main>
+      <main>{view === 'study' ? <Study /> : view === 'minor' ? <Minor /> : view === 'journey' ? <Journey /> : view === 'quiz' ? <Quiz /> : <Draw />}</main>
       <footer className="foot">
         Card images: Tarot de Marseille by Nicolas Conver (1760), via Tarot World Project, Wikimedia Commons (CC BY-SA 4.0); adapted as ink engravings, shared under the same licence. Ornaments: Jean-François de Cuvilliés, engravings (1738, public domain; Google Art Project, Cooper Hewitt). Page frame and metal charms generated with Google Gemini by the site owner. Meanings written for this project.
         <br />
