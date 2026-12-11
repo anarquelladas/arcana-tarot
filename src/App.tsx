@@ -21,6 +21,7 @@ export default function App() {
       {/* marco de la pagina: los lados de un cartucho de rocalla recorren los bordes (una pieza, espejada por CSS) */}
       <div className="frame" aria-hidden="true">
         <span className="o corner tl" /><span className="o corner tr" />
+        <span className="fr top" /><span className="fr sl" /><span className="fr sr" /><span className="fr bot" />
       </div>
       <header className="top">
         <h1>Arcana Sacra</h1>
