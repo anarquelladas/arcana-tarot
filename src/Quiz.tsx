@@ -5,6 +5,10 @@ import { lore } from './data/lore';
 interface Question { prompt: string; image?: string; options: string[]; answer: string; note: string }
 
 const ROUND = 10;
+/** hide the card's own name so a prompt does not give the answer away */
+const mask = (t: string, name: string) => t.replace(new RegExp(name, 'gi'), 'this card').replace(new RegExp(`\\b${name.replace(/^The /i, '')}\\b`, 'g'), 'this card').replace(/(^|[.!?"]\s+)this card/g, '$1This card');
+/** "The Devil and the Lovers: desire in two forms." -> "Desire in two forms." (names would give the pair away) */
+const gist = (t: string) => { const k = t.indexOf(': '); const r = k > 0 ? t.slice(k + 2) : t; return r.charAt(0).toUpperCase() + r.slice(1); };
 const byId = (id: number) => cards.find((c) => c.id === id)!;
 function shuffle<T>(a: readonly T[]): T[] {
   const r = [...a];
@@ -20,14 +24,14 @@ const makers: ((c: Card) => Question)[] = [
   (c) => { const k = shuffle(c.upright.keywords).join(', '); return { prompt: `Upright, it speaks of ${k}. Which card?`, options: choices(c.name, cards.map((x) => x.name)), answer: c.name, note: c.upright.meaning }; },
   (c) => ({ prompt: `Which card is ruled by ${lore[c.id].planetOrSign}?`, options: choices(c.name, cards.map((x) => x.name)), answer: c.name, note: `${c.name}: ${c.ruler}.` }),
   (c) => ({ prompt: `Which card carries the Hebrew letter ${lore[c.id].hebrew.name} (${lore[c.id].hebrew.glyph}), "${lore[c.id].hebrew.meaning}"?`, options: choices(c.name, cards.map((x) => x.name)), answer: c.name, note: `Path ${lore[c.id].path.number} of the Tree of Life: ${lore[c.id].path.from} to ${lore[c.id].path.to}.` }),
-  (c) => ({ prompt: `A quiet question: "${c.question}" Whose is it?`, options: choices(c.name, cards.map((x) => x.name)), answer: c.name, note: c.upright.meaning }),
-  (c) => ({ prompt: `The shadow side: ${lore[c.id].shadow} Which card?`, options: choices(c.name, cards.map((x) => x.name)), answer: c.name, note: c.reversed.meaning }),
+  (c) => ({ prompt: `A quiet question: "${mask(c.question, c.name)}" Whose is it?`, options: choices(c.name, cards.map((x) => x.name)), answer: c.name, note: c.upright.meaning }),
+  (c) => ({ prompt: `The shadow side: ${mask(lore[c.id].shadow, c.name)} Which card?`, options: choices(c.name, cards.map((x) => x.name)), answer: c.name, note: c.reversed.meaning }),
   (c) => {
     const cb = pick(lore[c.id].combos); const other = byId(cb.with);
-    const pool = cards.flatMap((x) => lore[x.id].combos.map((y) => y.text));
-    return { prompt: `${c.name} + ${other.name}: what does the pair suggest?`, options: choices(cb.text, pool), answer: cb.text, note: `${c.name} with ${other.name}: ${cb.text}` };
+    const pool = cards.flatMap((x) => lore[x.id].combos.map((y) => gist(y.text)));
+    return { prompt: `${c.name} + ${other.name}: what does the pair suggest?`, options: choices(gist(cb.text), pool), answer: gist(cb.text), note: `${c.name} with ${other.name}: ${cb.text}` };
   },
-  (c) => { const s = pick(lore[c.id].symbols); return { prompt: `In the engraving of ${c.name}, "${s.what}" usually stands for…`, options: choices(s.meaning, cards.flatMap((x) => lore[x.id].symbols.map((y) => y.meaning))), answer: s.meaning, note: `${c.name}: ${s.what}. ${s.meaning}` }; },
+  (c) => { const s = pick(lore[c.id].symbols); return { prompt: `In the engraving of ${c.name}, "${s.what}" usually stands for…`, options: choices(mask(s.meaning, c.name), cards.flatMap((x) => lore[x.id].symbols.map((y) => mask(y.meaning, x.name)))), answer: mask(s.meaning, c.name), note: `${c.name}: ${s.what}. ${s.meaning}` }; },
 ];
 
 function buildRound(): Question[] {
