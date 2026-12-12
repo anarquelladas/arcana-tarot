@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { suits, stages, courts, minor, type SuitId } from './data/minor';
-import { elements, scenes, suitObject, layouts } from './data/scenes';
+import { elements, scenes, cardFile } from './data/scenes';
 
 const MARKS = {
   fire: <path d="M32 10 54 50H10Z" />,
@@ -51,11 +51,7 @@ export default function Minor() {
 
       <div className="showcase">
       <figure className="scene">
-        <div key={card.name} className={`stage ${rev ? 'rev' : ''}`} role="img" aria-label={`${card.name}${rev ? ' (reversed)' : ''}: ${scenes[suitId][rank - 1]}`}>
-          {layouts[rank - 1].map((q, i) => (
-            <img key={i} src={suitObject[suitId].file} alt="" style={{ left: q.x + '%', top: q.y + '%', height: q.s * suitObject[suitId].k + '%', transform: `translate(-50%, -50%) rotate(${q.r}deg)` }} />
-          ))}
-        </div>
+        <img key={card.name} className={rev ? 'rev' : ''} src={cardFile(suitId, rank)} alt={`${card.name}${rev ? ' (reversed)' : ''}: ${scenes[suitId][rank - 1]}`} />
         <figcaption><span className="caps small">The gesture</span><br />{scenes[suitId][rank - 1]}</figcaption>
       </figure>
       <article className="sum" aria-live="polite">
