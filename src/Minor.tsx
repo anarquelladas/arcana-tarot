@@ -1,5 +1,13 @@
 import { useState } from 'react';
 import { suits, stages, courts, minor, type SuitId } from './data/minor';
+import { elements, scenes, cardFile } from './data/scenes';
+
+const MARKS = {
+  fire: <path d="M32 10 54 50H10Z" />,
+  water: <path d="M10 14h44L32 54Z" />,
+  air: <><path d="M32 10 54 50H10Z" /><path d="M19 36h26" /></>,
+  earth: <><path d="M10 14h44L32 54Z" /><path d="M19 28h26" /></>,
+};
 
 const RANKS = Array.from({ length: 14 }, (_, i) => i + 1);
 const rankLabel = (r: number) => (r <= 10 ? String(r) : ['Page', 'Knight', 'Queen', 'King'][r - 11]);
@@ -12,6 +20,7 @@ export default function Minor() {
   const card = minor.find((m) => m.suit === suitId && m.rank === rank)!;
   const side = rev ? card.reversed : card.upright;
   const stage = rank <= 10 ? stages.find((s) => s.rank === rank) : undefined;
+  const el = elements[suitId];
   const court = rank > 10 ? courts[rank - 11] : undefined;
 
   return (
@@ -25,6 +34,13 @@ export default function Minor() {
           </button>
         ))}
       </div>
+      <div className="element" aria-live="polite">
+        <svg viewBox="0 0 64 64" className={`mark ${el.mark}`} aria-hidden="true">{MARKS[el.mark]}</svg>
+        <div>
+          <p className="el-name"><span className="caps small">Element</span> {el.name}</p>
+          <p className="el-line">{el.line}</p>
+        </div>
+      </div>
       <p className="suitnote"><strong>{suit.name}</strong> · {suit.domain}. {suit.essence}</p>
 
       <ol className="ranks" aria-label="Number or court card">
@@ -33,6 +49,11 @@ export default function Minor() {
         ))}
       </ol>
 
+      <div className="showcase">
+      <figure className="scene">
+        <img key={card.name} className={rev ? "rev" : ""} src={cardFile(suitId, rank)} alt={`${card.name}${rev ? " (reversed)" : ""}: ${scenes[suitId][rank - 1]}`} width="560" height="960" />
+        <figcaption><span className="caps small">On the card</span><br />{scenes[suitId][rank - 1]}</figcaption>
+      </figure>
       <article className="sum" aria-live="polite">
         <p className="eq">
           <span className="term"><small className="caps">Suit</small>{suit.name}<em>{suit.domain}</em></span>
@@ -48,6 +69,7 @@ export default function Minor() {
         <p className="meaning">{side.meaning}</p>
         <p className="shadow"><span className="caps small">How the sum works</span><br />{card.formula}</p>
       </article>
+      </div>
 
       <p className="caps small ladder-t">The ten chapters</p>
       <ol className="ladder">

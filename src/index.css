@@ -333,3 +333,20 @@ main .tile .trinket { filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .75)); }
   filter: blur(14px);
 }
 @media (max-width: 720px) { .journey::before { inset: -2rem -1rem; } }
+
+/* Minor arcana: element of the suit and the scene on the card */
+.element { display: flex; align-items: center; justify-content: center; gap: 1rem; max-width: 640px; margin: .2rem auto 1rem; text-align: left; }
+.element .mark { flex: none; width: 3.4rem; height: 3.4rem; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.element .mark.fire, .element .mark.water { stroke: var(--ink); }
+.el-name { margin: 0; font-family: var(--display); font-size: 2rem; line-height: 1.2; }
+.el-name .caps { margin-right: .4rem; vertical-align: .35em; }
+.el-line { margin: .1rem 0 0; color: var(--ink-dim); font-style: italic; }
+.showcase { display: grid; grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); gap: 1.6rem; align-items: start; max-width: 860px; margin: 0 auto 1.6rem; text-align: left; }
+.showcase .sum { margin: 0; max-width: none; }
+.scene { margin: 0; }
+.scene img { clip-path: inset(0 1.8% 0 0); display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; transition: transform .7s var(--ease, ease); animation: sceneIn .6s ease both; }
+.scene img.rev { transform: rotate(180deg); }
+.scene figcaption { margin-top: .7rem; font-size: .95rem; color: var(--ink-dim); font-style: italic; }
+@keyframes sceneIn { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 720px) { .showcase { grid-template-columns: 1fr; } .scene { max-width: 260px; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .scene img { animation: none; transition: none; } }
