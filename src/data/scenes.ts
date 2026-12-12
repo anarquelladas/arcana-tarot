@@ -78,3 +78,34 @@ export const scenes: Record<SuitId, string[]> = {
 
 export const cardFile = (suit: SuitId, rank: number) =>
   `/cards/scene/${{ wands: 'w', cups: 'c', swords: 's', pentacles: 'p' }[suit]}${String(rank).padStart(2, '0')}.webp`;
+
+/** Real cutouts (public/suit) per suit and how big each is relative to the base size, so every suit fills the stage alike. */
+export const suitObject: Record<SuitId, { file: string; k: number }> = {
+  cups: { file: '/suit/cup.webp', k: 1 },
+  wands: { file: '/suit/wand.webp', k: 1.3 },
+  swords: { file: '/suit/sword.webp', k: 1.2 },
+  pentacles: { file: '/suit/coin.webp', k: 0.62 },
+};
+
+export interface Piece { x: number; y: number; r: number; s: number }
+const p = (x: number, y: number, r: number, s: number): Piece => ({ x, y, r, s });
+const arc = (n: number, cy: number, rad: number, s: number): Piece[] =>
+  Array.from({ length: n }, (_, i) => { const a = Math.PI * (0.08 + (0.84 * i) / (n - 1)); return p(50 - Math.cos(a) * 42, cy - Math.sin(a) * rad, (0.5 - i / (n - 1)) * 90 * -1, s); });
+
+/** Where the objects go for each number: the gesture of the card as a composition (x, y = centre in %, r = degrees, s = size in %). */
+export const layouts: Piece[][] = [
+  [p(50, 50, 0, 80)],                                                                         // 1  one, offered
+  [p(34, 54, -13, 54), p(66, 54, 13, 54)],                                                     // 2  two lean towards each other
+  [p(24, 62, -7, 44), p(50, 40, 0, 44), p(76, 62, 7, 44)],                                     // 3  three raised together
+  [p(18, 64, 0, 38), p(38, 64, 0, 38), p(58, 64, 0, 38), p(84, 34, 16, 38)],                    // 4  three at rest, a fourth offered aside
+  [p(20, 38, 0, 40), p(42, 38, 0, 40), p(68, 74, 92, 34), p(42, 80, -88, 34), p(84, 56, 78, 34)], // 5  some stand, some fall
+  [p(24, 32, 0, 34), p(50, 32, 0, 34), p(76, 32, 0, 34), p(24, 70, 0, 34), p(50, 70, 0, 34), p(76, 70, 0, 34)], // 6  shared in two rows
+  [p(18, 30, -6, 30), p(40, 20, 4, 30), p(62, 28, -3, 30), p(82, 34, 7, 30), p(26, 66, 5, 30), p(52, 62, -5, 30), p(76, 68, 4, 30)], // 7  scattered
+  [p(17, 32, 0, 30), p(39, 32, 0, 30), p(61, 32, 0, 30), p(83, 32, 0, 30), p(17, 70, 0, 30), p(39, 70, 0, 30), p(61, 70, 0, 30), p(83, 70, 0, 30)], // 8  stacked in order
+  arc(9, 82, 52, 28),                                                                           // 9  a full shelf
+  arc(10, 86, 66, 26),                                                                          // 10 a rainbow
+  [p(50, 52, 9, 62)],                                                                           // Page: held out, small
+  [p(50, 52, 38, 74)],                                                                          // Knight: charging
+  [p(50, 52, 0, 66)],                                                                           // Queen: steady
+  [p(50, 52, 0, 80)],                                                                           // King: tall
+];
