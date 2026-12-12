@@ -77,4 +77,4 @@ export const scenes: Record<SuitId, string[]> = {
 };
 
 export const cardFile = (suit: SuitId, rank: number) =>
-  `/cards/minor/${{ wands: 'w', cups: 'c', swords: 's', pentacles: 'p' }[suit]}${String(rank).padStart(2, '0')}.png`;
+  `/cards/scene/${{ wands: 'w', cups: 'c', swords: 's', pentacles: 'p' }[suit]}${String(rank).padStart(2, '0')}.webp`;

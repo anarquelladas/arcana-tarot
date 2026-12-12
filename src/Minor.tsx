@@ -51,8 +51,8 @@ export default function Minor() {
 
       <div className="showcase">
       <figure className="scene">
-        <img key={card.name} className={rev ? "rev" : ""} src={cardFile(suitId, rank)} alt={`${card.name}${rev ? " (reversed)" : ""}: ${scenes[suitId][rank - 1]}`} width="560" height="960" />
-        <figcaption><span className="caps small">On the card</span><br />{scenes[suitId][rank - 1]}</figcaption>
+        <img key={card.name} className={rev ? "rev" : ""} src={cardFile(suitId, rank)} alt={`${card.name}${rev ? " (reversed)" : ""}: ${scenes[suitId][rank - 1]}`} width="480" />
+        <figcaption><span className="caps small">The gesture</span><br />{scenes[suitId][rank - 1]}</figcaption>
       </figure>
       <article className="sum" aria-live="polite">
         <p className="eq">

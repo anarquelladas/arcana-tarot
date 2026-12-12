@@ -344,7 +344,7 @@ main .tile .trinket { filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .75)); }
 .showcase { display: grid; grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); gap: 1.6rem; align-items: start; max-width: 860px; margin: 0 auto 1.6rem; text-align: left; }
 .showcase .sum { margin: 0; max-width: none; }
 .scene { margin: 0; }
-.scene img { clip-path: inset(0 1.8% 0 0); display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; transition: transform .7s var(--ease, ease); animation: sceneIn .6s ease both; }
+.scene img { display: block; width: 100%; height: auto; transition: transform .7s var(--ease, ease); animation: sceneIn .6s ease both; }
 .scene img.rev { transform: rotate(180deg); }
 .scene figcaption { margin-top: .7rem; font-size: .95rem; color: var(--ink-dim); font-style: italic; }
 @keyframes sceneIn { from { opacity: 0; } to { opacity: 1; } }
