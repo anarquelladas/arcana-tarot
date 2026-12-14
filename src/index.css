@@ -1,4 +1,4 @@
-@font-face { font-family: 'Billa Mount'; src: url('/fonts/billa-mount.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Sacra Script'; src: url('/fonts/sacra-script.woff2') format('woff2'), url('/fonts/sacra-script.otf') format('opentype'); font-display: swap; }
 
 :root {
   /* misma paleta que arcanasacra.net: negro calido, hueso y rojo sangre como unico acento */
@@ -9,8 +9,8 @@
   --line: rgba(233, 223, 200, .22);
   --blood: #6e1420;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --display: 'Ballet', cursive;
-  --logo: 'Billa Mount', 'Ballet', cursive;
+  --display: 'Sacra Script', 'Ballet', cursive;
+  --logo: 'Sacra Script', 'Ballet', cursive;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --caps: 'Cormorant SC', 'Cormorant Garamond', serif;
 }
